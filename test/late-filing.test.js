@@ -14,7 +14,7 @@ function receiptFor(env, time, height) {
   const digest = q.anchorDigest(env);
   const salt = crypto.randomBytes(32);
   const leaf = qstamp.leafHash('sha3-256', Buffer.from(digest, 'hex'), salt);
-  const tn = qstamp.NETWORKS.testnet;
+  const tn = qstamp.NETWORKS.mainnet;
   return {
     format: qstamp.RECEIPT_FORMAT, chain: { id: tn.chainId, genesis: tn.genesis }, contract: tn.contract, kind: String(q.KIND),
     record: { alg: 'sha3-256', digest, salt: salt.toString('hex') }, proof: { index: 0, size: 1, path: [] }, root: leaf.toString('hex'),

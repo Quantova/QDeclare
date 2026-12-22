@@ -15,8 +15,8 @@ function bogus(env, time, rng) {
   const tag = (s) => crypto.createHash('sha256').update(s + rng()).digest();
   return {
     format: qstamp.RECEIPT_FORMAT,
-    chain: { id: qstamp.NETWORKS.testnet.chainId, genesis: qstamp.NETWORKS.testnet.genesis },
-    contract: qstamp.NETWORKS.testnet.contract,
+    chain: { id: qstamp.NETWORKS.mainnet.chainId, genesis: qstamp.NETWORKS.mainnet.genesis },
+    contract: qstamp.NETWORKS.mainnet.contract,
     kind: String(q.KIND),
     record: { alg: 'sha3-256', digest, salt: salt.toString('hex') },
     proof: { index: 0, size: 1, path: [] },

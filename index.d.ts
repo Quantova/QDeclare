@@ -78,7 +78,7 @@ export type KeyStatus = { revoked: false } | { revoked: true; revokedAt: number 
 
 export interface VerifyOptions {
   type: RecordType;
-  network: 'testnet' | 'custom';
+  network: 'mainnet' | 'custom';
   ethicsKeys?: KeyRef[];
   declarantKeys?: KeyRef[];
   reviewerKeys?: KeyRef[];
@@ -131,7 +131,7 @@ export interface VerifyResult {
 export interface AnchorOptions {
   seed: Uint8Array;
   index: number;
-  network?: 'testnet';
+  network?: 'mainnet';
   rpc?: string | string[];
   client?: unknown;
   clients?: Array<string | unknown>;
